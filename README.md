@@ -1,0 +1,150 @@
+![StreamTextKit](assets/banner.svg)
+
+# StreamTextKit
+
+**Token-by-token AI text, laid out at 120 Hz.**
+
+Every chat app showing a model's answer re-parses the whole transcript on every token.
+It works for a paragraph and falls apart at a screenful: the text storage is rewritten,
+TextKit re-lays out everything, the scroll jumps, the caret flickers. StreamTextKit is
+the engine that does it incrementally — **one block re-parsed, one attributed string
+rebuilt, one block re-measured, one sparse write into the text storage.**
+
+Pure Swift · UIKit · iOS 15+ · no dependencies · no SwiftUI · TextKit 2 on iOS 16+ ·
+TextKit 1 on iOS 15 · Swift 6 strict-concurrency clean
+
+**[English](README.md) · [中文](README_ZH.md)**
+
+---
+
+## The cost of a token
+
+| A naive chat screen, per token | StreamTextKit, per token |
+|---|---|
+| re-parse the whole answer | re-parse **the block being written** |
+| rebuild the document's attributed string | rebuild **one block** |
+| re-measure every height | re-measure **one block**, the rest hit a cache |
+| replace the whole `NSTextStorage` | replace **the changed suffix** |
+| yank the scroll to the bottom | follow the tail while the reader is at the bottom |
+
+![The cost of a token](assets/01-streaming.png)
+
+The parser keeps every finished block immutable. That one invariant is what the
+renderer, the height cache and the text view rely on — and what the test suite
+proves: a document fed in one-character deltas produces exactly the same blocks,
+spans and text as the same document parsed in one go.
+
+```swift
+import StreamTextKit
+
+final class ChatViewController: UIViewController {
+    private let text = StreamTextView(theme: .dark)
+
+    override func viewDidLoad() {
+        super.viewDidLoad()
+        text.frame = view.bounds
+        text.autoresizingMask = [.flexibleWidth, .flexibleHeight]
+        view.addSubview(text)
+        text.isStreaming = true          // caret at the end, tail following on
+    }
+
+    func receive(_ token: String) {
+        text.append(token)               // markdown, emoji and code fences welcome
+    }
+
+    func complete() {
+        text.finishStreaming()
+    }
+}
+```
+
+## What is inside
+
+**`MarkdownStreamParser`** — headings, fenced code with an info string, quotes, bullet,
+ordered and task lists with nesting, rules, soft and hard breaks, and inline bold,
+italic, bold-italic, code, strikethrough, links and escapes. An unmatched marker stays
+visible and becomes a range the moment its pair arrives, so a half-written `**` never
+eats the text after it. Finished blocks keep their `MarkdownBlockID` for ever.
+
+![The pipeline](assets/02-incremental.png)
+
+**`MarkdownAttributedRenderer`** — one block to one attributed string, with the theme's
+fonts (Dynamic Type aware), a language label and syntax colours for code, a bar for
+quotes and hanging indents for lists.
+
+**`CodeHighlighter`** — a lexer, not a regex. Swift, JavaScript/TypeScript, Python,
+JSON, shell and SQL: keywords, types, strings with escapes, triple quotes and template
+literals, numbers with radix prefixes, line and block comments, attributes and calls.
+
+![The highlighter](assets/04-code.png)
+
+**`StreamTextLayoutEngine`** — heights with a per-block cache. TextKit 2 on iOS 16+,
+TextKit 1 on iOS 15, both headless. A closed block is served by its cached height; only
+the block being written is measured again.
+
+**`StreamTextView`** — a `UITextView` underneath (selection, links, accessibility,
+Dynamic Type, the system text engine) with an incremental write on top, selection
+preserved across updates, a tail-follow that stops when the reader drags and resumes at
+the bottom, and an optional caret that is a view rather than a character — so
+`documentText` is exactly what a copy button should copy.
+
+**`StreamTextEngine`** (actor) + **`StreamTextPacer`** — parsing off the main actor,
+published as `AsyncStream<MarkdownDocumentUpdate>`, written at most once per main-loop
+turn.
+
+## Measured, not estimated
+
+| Benchmark | What it does | Mean (XCTClockMetric) | Peak memory |
+|---|---|---|---|
+| Streaming parse | a 12 KB answer fed in 16-character deltas | **12.0 ms** (RSD 8.3%) | 32.0 MB |
+| Incremental layout | one changed block out of 120, width 345 | **92 µs** (RSD 18.3%) | 32.2 MB |
+| Attributed render | 120 blocks, full rebuild | **2.0 ms** (RSD 3.1%) | 45.7 MB |
+| Code highlight | a 160-line Swift file | **3.0 ms** (RSD 2.6%) | 31.9 MB |
+| Live view apply | 110 token writes into a real `UITextView` | **50.0 ms** total, ≈0.45 ms each | 35.9 MB |
+
+Every number is extracted from the CI log by `tool/extract_metrics.py`; the panel in
+`assets/03-benchmarks.png` is rendered from that file, so a screenshot cannot drift from
+what the CPU did.
+
+![Benchmarks](assets/03-benchmarks.png)
+
+## Verified on real Apple tooling
+
+Latest verified run: [`48284820600`](https://github.com/StephenColor/swift-kits-ci/actions/runs/48284820600) — `success` (all three packages green)
+
+| Package | Tests | Warnings | Benchmarks (XCTClockMetric) |
+|---|---|---|---|
+| `swift-stream-text-kit` | **196 executed, 0 failures** (4.7 s) | **0** | parse 12.0 ms · layout 92 µs · render 2.0 ms · highlight 3.0 ms · view apply 50.0 ms / 110 writes |
+
+Toolchain: Xcode 26.6, Apple Swift 6.3.3, `macos-latest` + iOS Simulator; flags
+`-strict-concurrency=complete -warnings-as-errors`. The same run builds, installs, launches
+and screenshots the demo app.
+
+The same job builds, installs, launches and screenshots the bundled demo app
+(`Examples/StreamTextDemo`), so a change that compiles but does not run cannot ship.
+
+![The demo app](assets/06-demo.png)
+
+## Supported markdown
+
+A documented subset of GFM — the part model output actually uses. Headings, fences,
+quotes, lists, task lists, rules, bold/italic/bold-italic, inline code, strikethrough,
+links, images and escapes. Not supported on purpose: setext headings (they would rewrite
+a finished block), reference links, raw HTML and tables. Anything unrecognised stays
+visible text.
+
+## Requirements
+
+* iOS 15.0+, Swift 5.9+, Xcode 15+
+* No third-party dependencies (`Foundation`, `UIKit`, `QuartzCore`)
+* No SwiftUI
+
+## Getting it
+
+The full source, the test suite and the demo app are on Gumroad — one-time purchase,
+commercial licence:
+
+**[StreamTextKit for iOS — incremental streaming text engine](https://stephencolor.gumroad.com/l/swift-stream-text-kit)**
+
+This repository is the public showcase: documentation, screenshots and the API tour. It
+contains no source code.

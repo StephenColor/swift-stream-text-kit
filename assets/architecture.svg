@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="700" viewBox="0 0 1200 700" role="img" aria-label="StreamTextKit architecture">
+  <defs>
+    <linearGradient id="card" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#191f31"/>
+      <stop offset="1" stop-color="#141926"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="700" fill="#090c14"/>
+  <text x="60" y="64" font-family="Helvetica, Arial, sans-serif" font-size="30" font-weight="700" fill="#e8ecf6">How a token becomes a frame</text>
+  <text x="60" y="98" font-family="Helvetica, Arial, sans-serif" font-size="17" fill="#96a0b8">delta → parser (off-main, actor) → document update → renderer → one suffix write → TextKit layout</text>
+
+  <g font-family="Helvetica, Arial, sans-serif">
+    <g fill="url(#card)" stroke="#46506e" stroke-width="1.5">
+      <rect x="60" y="150" width="250" height="126" rx="14"/>
+      <rect x="360" y="150" width="250" height="126" rx="14"/>
+      <rect x="660" y="150" width="250" height="126" rx="14" stroke="#7ce7c3"/>
+      <rect x="960" y="150" width="180" height="126" rx="14"/>
+      <rect x="660" y="360" width="250" height="126" rx="14"/>
+      <rect x="360" y="360" width="250" height="126" rx="14"/>
+      <rect x="60" y="360" width="250" height="126" rx="14"/>
+    </g>
+    <g fill="#e8ecf6" font-size="19" font-weight="700">
+      <text x="82" y="192">StreamTextEngine</text>
+      <text x="382" y="192">MarkdownStreamParser</text>
+      <text x="682" y="192">Document update</text>
+      <text x="982" y="192">StreamTextView</text>
+      <text x="682" y="402">Attributed renderer</text>
+      <text x="382" y="402">Layout engine</text>
+      <text x="82" y="402">Your app</text>
+    </g>
+    <g fill="#96a0b8" font-size="15">
+      <text x="82" y="222">actor: deltas in, updates out</text>
+      <text x="82" y="246">newest-wins buffering</text>
+      <text x="382" y="222">only the open block is re-parsed</text>
+      <text x="382" y="246">finished blocks are immutable</text>
+      <text x="682" y="222">changedBlocks: a suffix range</text>
+      <text x="682" y="246">stable MarkdownBlockID</text>
+      <text x="982" y="222">one NSTextStorage replace</text>
+      <text x="982" y="246">tail follow · selection · caret</text>
+      <text x="682" y="402">one block → one attributed string</text>
+      <text x="682" y="426">spans, code colours, spacing</text>
+      <text x="382" y="402">height per block, cached</text>
+      <text x="382" y="426">TextKit 2 / TextKit 1</text>
+      <text x="82" y="402">text.append(token)</text>
+      <text x="82" y="426">or await engine.append(token)</text>
+    </g>
+  </g>
+
+  <g stroke="#7f9dd0" stroke-width="2.5" fill="none">
+    <path d="M310 213H356"/><path d="M610 213H656"/><path d="M910 213H956"/>
+    <path d="M1050 276V320H785V356"/>
+    <path d="M660 423H614"/><path d="M360 423H314"/>
+    <path d="M185 360V280"/>
+  </g>
+  <g fill="#7f9dd0">
+    <path d="M362 213l-10 5v-10z"/><path d="M662 213l-10 5v-10z"/><path d="M962 213l-10 5v-10z"/>
+    <path d="M785 362l5-10h-10z"/><path d="M608 423l10-5v10z"/><path d="M308 423l10-5v10z"/>
+    <path d="M185 274l5 10h-10z"/>
+  </g>
+
+  <g font-family="Menlo, Consolas, monospace" font-size="14" fill="#6ea8fe">
+    <text x="60" y="560">MarkdownStreamParser.append(_:) -&gt; MarkdownDocumentUpdate</text>
+    <text x="60" y="584" fill="#96a0b8">changedBlocks is always a suffix: everything below it keeps its layout</text>
+    <text x="660" y="560">StreamTextLayoutEngine.height(for:width:)</text>
+    <text x="660" y="584" fill="#96a0b8">statistics.measuredBlocks == 1 for a streamed token</text>
+    <text x="60" y="640" fill="#96a0b8">Zero dependencies · UIKit only · Swift 6 strict concurrency clean · iOS 15+</text>
+  </g>
+</svg>

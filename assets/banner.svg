@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="300" viewBox="0 0 1200 300" role="img" aria-label="StreamTextKit">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#090c14"/>
+      <stop offset="1" stop-color="#141a28"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#6ea8fe"/>
+      <stop offset="1" stop-color="#7ce7c3"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="300" fill="url(#bg)"/>
+  <g stroke="#7a8cb6" stroke-opacity="0.12">
+    <path d="M0 50H1200M0 100H1200M0 150H1200M0 200H1200M0 250H1200"/>
+    <path d="M60 0V300M160 0V300M260 0V300M360 0V300M460 0V300M560 0V300M660 0V300M760 0V300M860 0V300M960 0V300M1060 0V300"/>
+  </g>
+  <text x="60" y="86" font-family="Menlo, Consolas, monospace" font-size="18" fill="#6ea8fe" letter-spacing="3">SWIFT · UIKIT · iOS 15+</text>
+  <text x="58" y="164" font-family="Helvetica, Arial, sans-serif" font-size="62" font-weight="700" fill="#e8ecf6">StreamTextKit</text>
+  <text x="60" y="208" font-family="Helvetica, Arial, sans-serif" font-size="24" fill="#96a0b8">Token-by-token AI text, laid out at 120 Hz.</text>
+  <g font-family="Helvetica, Arial, sans-serif" font-size="15" fill="#6ea8fe">
+    <rect x="60" y="234" width="150" height="32" rx="16" fill="#152036" stroke="#6ea8fe"/>
+    <text x="135" y="255" text-anchor="middle">incremental</text>
+    <rect x="222" y="234" width="146" height="32" rx="16" fill="#152036" stroke="#7ce7c3"/>
+    <text x="295" y="255" text-anchor="middle" fill="#7ce7c3">TextKit 2</text>
+    <rect x="380" y="234" width="176" height="32" rx="16" fill="#152036" stroke="#6ea8fe"/>
+    <text x="468" y="255" text-anchor="middle">zero dependencies</text>
+  </g>
+  <g font-family="Menlo, Consolas, monospace" font-size="13" fill="#7ce7c3">
+    <rect x="836" y="70" width="300" height="170" rx="14" fill="#101725" stroke="#2c3a52"/>
+    <text x="856" y="98" fill="#6c7a94">// one delta</text>
+    <text x="856" y="122" fill="#7ce7c3">text.append(token)</text>
+    <text x="856" y="146" fill="#6c7a94">// one block re-parsed</text>
+    <text x="856" y="170" fill="#7ce7c3">update.changedBlocks</text>
+    <text x="856" y="194" fill="#6c7a94">// one sparse write</text>
+    <rect x="856" y="206" width="9" height="16" rx="2" fill="#7ce7c3"/>
+  </g>
+</svg>
