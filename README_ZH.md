@@ -130,8 +130,18 @@ TextKit 1，都不需要窗口。已关闭的块直接命中缓存，只有正�
 
 ## 获取
 
-完整源码、测试套件与演示 App 在 Gumroad 上，一次买断，商业授权：
+完整源码、测试套件与演示 App 在 Gumroad 上，一次买断（**$2.90**），商业授权；也可在 [Codester 以 $15 购买](https://www.codester.com/items/79097/)：
 
 **[StreamTextKit for iOS — 增量流式文字引擎](https://stephencolor.gumroad.com/l/swift-stream-text-kit)**
 
 这个仓库是公开展示页：文档、截图和 API 导览，不含任何源码。
+
+## 同系列另外两款
+
+三款 UIKit 套件同一套规则：纯 Swift、不用 SwiftUI、零第三方依赖，每个数字都由 `macos-latest` 上的 `XCTMetric` 实测；Gumroad 各 `$2.90`，Codester 各 `$15`：
+
+| 套件 | 是什么 | 购买 |
+| --- | --- | --- |
+| **AsyncFeedKit** | 后台 CoreText 排版、ImageIO 降采样与单飞解码池，让信息流不卡顿。 | [Gumroad](https://stephencolor.gumroad.com/l/swift-async-feed-kit) · [Codester](https://www.codester.com/items/78752/) |
+| **TokenFlightKit** | 一个 actor 掌管 token、刷新航班与钥匙串，一百个并发 `401` 只换一次 token。 | [Gumroad](https://stephencolor.gumroad.com/l/swift-token-flight-kit) · [Codester](https://www.codester.com/items/78753/) |
+| **StreamTextKit** | 面向逐 token AI 文本的 TextKit 2 增量排版：一个块重解析、一次写进文本存储。 | [Gumroad](https://stephencolor.gumroad.com/l/swift-stream-text-kit) · [Codester](https://www.codester.com/items/79097/) |

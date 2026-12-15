@@ -144,7 +144,17 @@ visible text.
 The full source, the test suite and the demo app are on Gumroad — one-time purchase,
 commercial licence:
 
-**[StreamTextKit for iOS — incremental streaming text engine](https://stephencolor.gumroad.com/l/swift-stream-text-kit)**
+**[StreamTextKit for iOS — incremental streaming text engine](https://stephencolor.gumroad.com/l/swift-stream-text-kit)** — **$2.90**, or **$15** on [Codester](https://www.codester.com/items/79097/).
 
 This repository is the public showcase: documentation, screenshots and the API tour. It
 contains no source code.
+
+## The rest of the series
+
+Three UIKit kits, same rules — pure Swift, no SwiftUI, no third-party dependencies, every number measured by `XCTMetric` on `macos-latest`, and `$2.90` each on Gumroad or `$15` on Codester:
+
+| Kit | What it is | Buy |
+| --- | --- | --- |
+| **AsyncFeedKit** | Background CoreText layout, ImageIO downsampling and a single-flight decode pool for feeds that must not hitch. | [Gumroad](https://stephencolor.gumroad.com/l/swift-async-feed-kit) · [Codester](https://www.codester.com/items/78752/) |
+| **TokenFlightKit** | One actor owns the token, the refresh flight and the keychain, so a hundred colliding `401`s cost one refresh. | [Gumroad](https://stephencolor.gumroad.com/l/swift-token-flight-kit) · [Codester](https://www.codester.com/items/78753/) |
+| **StreamTextKit** | Incremental TextKit 2 layout for token-by-token AI text: one block re-parsed, one write into the text storage. | [Gumroad](https://stephencolor.gumroad.com/l/swift-stream-text-kit) · [Codester](https://www.codester.com/items/79097/) |
