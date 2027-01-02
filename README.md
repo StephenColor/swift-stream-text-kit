@@ -139,6 +139,36 @@ visible text.
 * No third-party dependencies (`Foundation`, `UIKit`, `QuartzCore`)
 * No SwiftUI
 
+## Verified Tests & Fixed-Bug Log
+
+- **Test suite — 196 XCTest cases: 196 passed, 0 skipped, 0 failing.** GitHub Actions run `48284820600` (commit `bcc2e4b`), Xcode 26.6 / Swift 6.3.3, iOS Simulator, `-strict-concurrency=complete -warnings-as-errors` — 0 Swift warnings.
+- **Real bugs found after the suite was green: 11** — parsing · TextKit · streaming.
+- **From the bug log (quoted from the audit record):**
+
+> A closing fence at stream end rendered as code; 1...2 produced a phantom .2; CRLF documents became one long line because "\r\n" is a single Swift Character; nested bold and italic overwrote each other.
+
+Counts match the [2026 archive](https://stephencolor.github.io/ios-flutter-2026-archive/) snapshot: 2,133 tests and 45 real bugs across the ten Swift/UIKit kits (December 2026 audit).
+
+## Known Limitations / Out of Scope
+
+- **This repository is the showcase, not the product.** It contains README, licence, diagrams and screenshots; the full Swift package source, the 196-test XCTest suite and `Examples/StreamTextDemo` ship in the paid ZIP. No `.swift` files live here.
+- **Stack:** pure Swift / UIKit, iOS 15+, Swift 5.9+; TextKit 2 on iOS 16+, TextKit 1 on iOS 15; Foundation + UIKit + QuartzCore only — no SwiftUI, no third-party dependencies.
+- **Markdown is a documented subset of GFM, not full Markdown.** Not supported on purpose: setext headings, reference links, raw HTML and tables; anything unrecognised stays visible text.
+- **Syntax colouring ships for six languages:** Swift, JavaScript/TypeScript, Python, JSON, shell and SQL.
+- **It renders text; it does not talk to a model or manage a conversation.** Parsing runs off the main actor and the view writes at most once per main-loop turn; streaming transport, tool calls and persistence are yours.
+- **The demo is built in CI:** the same job builds, installs, launches and screenshots `Examples/StreamTextDemo`; benchmarks are `XCTClockMetric` numbers from the GitHub Actions macOS runner + iOS Simulator.
+
+## Before You Buy (FAQ)
+
+**What is in the ZIP, and can I try it before buying?**
+The Gumroad ZIP carries the full Swift package source, the 196-test XCTest suite, `Examples/StreamTextDemo` with its own Xcode project, the English + Chinese README and the commercial licence (no CHANGELOG ships in this ZIP). This repository shows the README, diagrams and screenshots — there is no source code here.
+
+**What licence do I get, and can I use it in client work?**
+Commercial licence, one-time purchase: use the software in unlimited applications you own, operate, or build as work-for-hire for a client; modification and closed-source distribution allowed. Reselling or redistributing the source is not allowed. Full terms: `LICENSE-COMMERCIAL.md`.
+
+**What about refunds, payment methods and the bundle?**
+30-day money-back guarantee — reply to your Gumroad receipt. Gumroad checkout accepts card payments; PayPal is not offered at checkout. Or get all ten Swift/UIKit kits for **$19.90** in the [Swift/UIKit 10-in-1 Bundle](https://stephencolor.gumroad.com/l/swift-uikit-10-in-1-bundle?utm_source=github&utm_medium=repo&utm_campaign=swift-stream-text-kit-bundle) (vs $29.00 individually · save $9.10 / 31% · 2,133 tests: 2,130 passed, 3 skipped, 0 failures, 0 warnings · 30-day refund).
+
 ## Getting it
 
 The full source, the test suite and the demo app are on Gumroad — one-time purchase,

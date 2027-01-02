@@ -128,6 +128,36 @@ TextKit 1，都不需要窗口。已关闭的块直接命中缓存，只有正�
 * 零第三方依赖（`Foundation`、`UIKit`、`QuartzCore`）
 * 零 SwiftUI
 
+## 已验证测试与已修 Bug 日志
+
+- **测试套件 —— 196 项测试：通过 196、跳过 0、失败 0。** GitHub Actions run `48284820600`（commit `bcc2e4b`）、Xcode 26.6 / Swift 6.3.3、iOS 模拟器、`-strict-concurrency=complete -warnings-as-errors` —— 0 条 Swift 警告。
+- **测试全绿之后才抓出并修掉的真 Bug：11 个** —— 解析 · TextKit · 流式渲染。
+- **Bug 日志摘录（据审计记录译出）：**
+
+> 流结束时（结尾没有换行）的闭合围栏被当成代码内容渲染了出来；1...2 多出了一个幽灵“.2”；CRLF 文档变成一整行（因为 `"\r\n"` 是一个 Swift Character）；嵌套的粗体与斜体互相覆盖。
+
+以上数字与公开的 [2026 归档站](https://stephencolor.github.io/ios-flutter-2026-archive/) 一致：十款 Swift/UIKit 套件合计 2,133 项测试、45 个真 Bug（2026 年 12 月审计）。
+
+## 已知局限 / 不在范围内
+
+- **本仓库是展示页，不是商品本身。** 这里只有 README、授权、架构图与截图；完整 Swift 包源码、196 项 XCTest 套件与 `Examples/StreamTextDemo` 都在付费压缩包里。本仓没有任何 `.swift` 文件。
+- **技术栈：** 纯 Swift / UIKit，iOS 15+，Swift 5.9+；iOS 16+ 用 TextKit 2，iOS 15 用 TextKit 1；仅 Foundation + UIKit + QuartzCore —— 零 SwiftUI、零第三方依赖。
+- **Markdown 是有文档的 GFM 子集，不是完整 Markdown。** 有意不支持：setext 标题、引用式链接、原始 HTML 与表格；识别不了的内容按可见文本保留。
+- **语法高亮只覆盖六种语言：** Swift、JavaScript/TypeScript、Python、JSON、shell 与 SQL。
+- **它只负责渲染文本，不连模型、不管会话。** 解析在主 actor 之外运行，视图每个主循环轮次最多写一次；流式传输、工具调用与持久化由你负责。
+- **演示在 CI 中构建：** 同一个 job 会构建、安装、启动并截图 `Examples/StreamTextDemo`；基准是 GitHub Actions macOS runner + iOS 模拟器上的 `XCTClockMetric` 数字。
+
+## 购买前须知（FAQ）
+
+**压缩包里有什么？买之前能先试用吗？**
+Gumroad 压缩包里是完整 Swift 包源码、196 项 XCTest 套件、`Examples/StreamTextDemo`（自带 Xcode 工程）、中英文 README 与商业授权（此 ZIP 不含 CHANGELOG）。本仓库展示的是 README、架构图与截图 —— 没有源码。
+
+**拿到的是什么授权？能用在客户项目里吗？**
+商业授权，一次买断：可用于不限数量的自有、运营或作为客户外包项目交付的 App，可修改、可闭源发布；不得转售或再分发源码。完整条款见 `LICENSE-COMMERCIAL.md`。
+
+**退款、支付方式和全家桶怎么算？**
+30 天退款保证 —— 回复 Gumroad 收据即可退款。Gumroad 结账目前仅支持银行卡付款，结账页不提供 PayPal。也可以看 [Swift/UIKit 10-in-1 全家桶](https://stephencolor.gumroad.com/l/swift-uikit-10-in-1-bundle?utm_source=github&utm_medium=repo&utm_campaign=swift-stream-text-kit-bundle)：十款一起 **$19.90**（单买合计 $29.00，立省 $9.10 / 31% · 2,133 项测试：2,130 通过、3 跳过、0 失败、0 警告 · 30 天退款）。
+
 ## 获取
 
 完整源码、测试套件与演示 App 在 Gumroad 上，一次买断（**$2.90**），商业授权；也可在 [Codester 以 $15 购买](https://www.codester.com/items/79097/)：
